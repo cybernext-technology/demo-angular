@@ -1,19 +1,12 @@
-import { Component, TransferState, inject, makeStateKey } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
-const RENDERED = makeStateKey<string>('rendered');
-
-/** The time comes from the server and is handed to the browser, so it shows the page was rendered there. */
 @Component({
+  imports: [RouterOutlet],
   selector: 'app-root',
+  styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  private readonly state = inject(TransferState);
-  protected readonly rendered = this.state.get(RENDERED, '') || this.now();
-
-  private now(): string {
-    const time = new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok', dateStyle: 'long', timeStyle: 'medium' });
-    this.state.set(RENDERED, time);
-    return time;
-  }
+  protected readonly title = signal('demo-angular');
 }
